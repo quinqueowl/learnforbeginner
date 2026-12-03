@@ -1,4 +1,4 @@
-pembelajarannya: output, variable, type data and type casting, user input, aritmathic operator
+pembelajarannya: output, variable, type data and type casting, user input, operator
 
 ## Output & Variable 
 ```csharp
@@ -99,3 +99,56 @@ Console.WriteLine($"string to bool: {aktif} - type: {aktif.GetType()}");
 Jadi seperti itu, cukup mudah harusnya.
 
 ## User Input
+```csharp
+// user input
+Console.Write("Enter your name: ");
+string name = Console.ReadLine();
+Console.WriteLine("Halo, " + name);
+```
+
+`Console.ReadLine()` selalu menghasilkan string. Walaupun mengetikkan angka, maka wajib convert:
+```csharp
+Console.Write("Umur kamu: ");
+int umur = int.Parse(Console.ReadLine());
+Console.WriteLine("Umur kamu 1 tahun kemudian: " + (umur + 1));
+```
+
+## Operator
+### Aritmatika Operator
+Berikut operator aritmatika yang sering digunakan:
+- Penjumlahan: `+`
+- Pengurangan: `-`
+- Perkalian: `*`
+- Pembagian: `/`
+- Sisa bagi: `%` (modulus)
+- Increment: `++` (menambahkan 1)
+- Decrement: `--` (mengurangi 1)
+
+### Assignment Operator
+
+### Comparison Operator
+Berikut operator perbandingan yang sering digunakan:
+- Sama dengan: `==`
+- Tidak sama dengan: `!=`
+- Lebih besar dari: `>`
+- Lebih kecil dari: `<`
+- Lebih besar dari sama dengan: `>=`
+- Lebih kecil dari sama dengan: `<=`
+
+### Logical Operator
+Berikut operator logika yang sering digunakan:
+| Operator  | Nama     |   Artinya                         |
+|-----------|----------|-----------------------------------|
+| &&        | AND      | true jika kedua operand true      |
+| ||        | OR       | true jika salah satu operand true |
+| !         | NOT      | true jika operand false           |
+
+
+Tabel
+| A     | B     |   A && B  |   A || B  |
+|-------|-------|-----------|-----------|
+| true  | true  | true      | true      |
+| true  | false | false     | true      |
+| false | true  | false     | true      |
+| false | false | false     | false     |
+
