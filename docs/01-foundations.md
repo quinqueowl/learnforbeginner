@@ -1,4 +1,6 @@
-pembelajarannya: output, variable, type data and type casting, user input, operator
+# Foundations
+
+Pembelajarannya: output, variable, type data and type casting, user input, operator
 
 ## Output & Variable 
 ```csharp
@@ -25,11 +27,14 @@ Penamaan variable memakai camelCase, contohnya: "sayaWahyu", lalu variable tidak
 
 ## Type Data & Type Casting 
 Tipe yang paling sering dipakai di aplikasi CRUD:
-- string
-- int
-- double
-- decimal
-- bool
+
+| Tipe      | Fungsi                         | Contoh nilai    |
+|-----------|--------------------------------|-----------------|
+| `string`  | teks                           | `"Hello"`       |
+| `int`     | bilangan bulat                 | `10`            |
+| `double`  | bilangan desimal umum          | `129.21`        |
+| `decimal` | uang / harga (akhiran `m`)     | `12.5m`         |
+| `bool`    | benar atau salah               | `true`, `false` |
 
 ```csharp
 string isString = "Hello";
@@ -40,23 +45,27 @@ bool isBool = false;
 ```
 
 Lalu ada beberapa kemiripan, ini hanya sebagai info pendukung. Jadi sebenarnya tidak ada yang berbeda dari tipe yang telah disebutkan diatas, ini hanya bentuk penulisan nya saja yang berbeda, berikut:
-- string => String | System.String
-- int => Int32 | System.Int32
-- double => Double | System.Double
-- decimal => Decimal | System.Decimal
-- bool => Boolean | System.Boolean
+
+| Keyword C# | Class .NET | Nama lengkap     |
+|------------|------------|------------------|
+| `string`   | `String`   | `System.String`  |
+| `int`      | `Int32`    | `System.Int32`   |
+| `double`   | `Double`   | `System.Double`  |
+| `decimal`  | `Decimal`  | `System.Decimal` |
+| `bool`     | `Boolean`  | `System.Boolean` |
 
 ```csharp
 // penulisannya:
 String username = "kiywwhu"; 
-string passsword = "aahysa12!";
+string password = "aahysa12!";
 ```
 
 jadi hanya bentuk penulisannya saja yang berbeda.
 
 Lalu lanjut ke type casting, type casting adalah mengubah tipe data dari satu tipe ke tipe data lain. Di dalam materi type casting, ada 2 tipe cara ke casting, yaitu: `Convert` dan `Parse`
-- Convert
-Kalau convert itu, kamu mau ubah apapun data nya, dari data a ke data b, bisa diubah. Contohnya:
+
+### Convert
+Kalau convert itu, data yang mau diubah bisa dari berbagai tipe (string, int, double, bool, dll), dari data a ke data b. Tapi nilainya tetap harus masuk akal, kalau tidak bakal error (contoh: `Convert.ToInt32("abc")` akan error). Contohnya:
 ```csharp
  // type casting 
 string isString = "Hello";
@@ -79,7 +88,16 @@ int isDoubleToInt = Convert.ToInt32(isDouble);
 Console.WriteLine($"isDoubleToInt: {isDoubleToInt} - type: {isDoubleToInt.GetType()}");
 ```
 
-- Parse
+Hasil dari contoh di atas:
+
+| Kode                         | Hasil    | Keterangan                                      |
+|------------------------------|----------|-------------------------------------------------|
+| `Convert.ToString(10)`       | `"10"`   | angka jadi teks                                 |
+| `Convert.ToBoolean(12.5m)`   | `true`   | angka selain 0 dianggap `true`                  |
+| `Convert.ToInt32(false)`     | `0`      | `false` jadi 0, `true` jadi 1                   |
+| `Convert.ToInt32(129.21)`    | `129`    | desimal dibulatkan ke bilangan bulat terdekat   |
+
+### Parse
 Kalau parse itu, kamu mengubah tipe `String to any data`, jadi tipe yang kamu ubah itu harus dari tipe string. Contohnya:
 ```csharp
 // with Parse
@@ -95,6 +113,16 @@ Console.WriteLine($"string to decimal: {harga} - type: {harga.GetType()}");
 bool aktif = bool.Parse("true");
 Console.WriteLine($"string to bool: {aktif} - type: {aktif.GetType()}");
 ```
+
+
+### Perbandingan Convert dan Parse
+
+|                    | Convert                       | Parse                    |
+|--------------------|-------------------------------|--------------------------|
+| Data asal          | berbagai tipe                 | hanya `string`           |
+| Contoh             | `Convert.ToInt32(129.21)`     | `int.Parse("20")`        |
+| Isi tidak valid    | error                         | error                    |
+| Input `null`       | hasilnya `0` (untuk angka)    | error                    |
 
 Jadi seperti itu, cukup mudah harusnya.
 
@@ -113,42 +141,64 @@ int umur = int.Parse(Console.ReadLine());
 Console.WriteLine("Umur kamu 1 tahun kemudian: " + (umur + 1));
 ```
 
+Kalau tidak di convert, `"10" + "20"` hasilnya `"1020"` bukan `30`, karena `+` pada string itu menyambung teks.
+
 ## Operator
-### Aritmatika Operator
-Berikut operator aritmatika yang sering digunakan:
-- Penjumlahan: `+`
-- Pengurangan: `-`
-- Perkalian: `*`
-- Pembagian: `/`
-- Sisa bagi: `%` (modulus)
-- Increment: `++` (menambahkan 1)
-- Decrement: `--` (mengurangi 1)
+### Arithmetic Operator
+Berikut operator aritmetika yang sering digunakan:
+
+| Operator | Nama                    | Contoh   | Hasil                |
+|----------|-------------------------|----------|----------------------|
+| `+`      | Penjumlahan             | `7 + 2`  | `9`                  |
+| `-`      | Pengurangan             | `7 - 2`  | `5`                  |
+| `*`      | Perkalian               | `7 * 2`  | `14`                 |
+| `/`      | Pembagian               | `7 / 2`  | `3` (lihat catatan)  |
+| `%`      | Sisa bagi (modulus)     | `7 % 2`  | `1`                  |
+| `++`     | Increment (tambah 1)    | `x++`    | `x` naik 1           |
+| `--`     | Decrement (kurang 1)    | `x--`    | `x` turun 1          |
+
+Catatan: kalau `int` dibagi `int`, hasilnya juga `int` (desimalnya dibuang). Kalau mau hasil `3.5`, salah satunya harus desimal, contohnya `7 / 2.0`.
 
 ### Assignment Operator
+Assignment itu memasukkan nilai ke variable. Tanda `=` di sini artinya "isi variable di kiri dengan nilai di kanan", bukan "sama dengan" seperti di matematika.
+
+| Operator | Sama dengan     | Contoh (`x` awalnya 10) | Hasil `x` |
+|----------|-----------------|-------------------------|-----------|
+| `=`      | isi nilai       | `x = 5`                 | `5`       |
+| `+=`     | `x = x + n`     | `x += 5`                | `15`      |
+| `-=`     | `x = x - n`     | `x -= 3`                | `7`       |
+| `*=`     | `x = x * n`     | `x *= 2`                | `20`      |
+| `/=`     | `x = x / n`     | `x /= 2`                | `5`       |
+| `%=`     | `x = x % n`     | `x %= 3`                | `1`       |
 
 ### Comparison Operator
-Berikut operator perbandingan yang sering digunakan:
-- Sama dengan: `==`
-- Tidak sama dengan: `!=`
-- Lebih besar dari: `>`
-- Lebih kecil dari: `<`
-- Lebih besar dari sama dengan: `>=`
-- Lebih kecil dari sama dengan: `<=`
+Berikut operator perbandingan yang sering digunakan. Hasilnya selalu `true` atau `false`.
+
+| Operator | Artinya                       | Contoh (`a = 10`, `b = 3`) | Hasil   |
+|----------|-------------------------------|----------------------------|---------|
+| `==`     | Sama dengan                   | `a == b`                   | `false` |
+| `!=`     | Tidak sama dengan             | `a != b`                   | `true`  |
+| `>`      | Lebih besar dari              | `a > b`                    | `true`  |
+| `<`      | Lebih kecil dari              | `a < b`                    | `false` |
+| `>=`     | Lebih besar dari sama dengan  | `a >= 10`                  | `true`  |
+| `<=`     | Lebih kecil dari sama dengan  | `a <= 3`                   | `false` |
+
+Jangan tertukar: `=` itu mengisi nilai, sedangkan `==` itu membandingkan nilai.
 
 ### Logical Operator
 Berikut operator logika yang sering digunakan:
-| Operator  | Nama     |   Artinya                         |
-|-----------|----------|-----------------------------------|
-| &&        | AND      | true jika kedua operand true      |
-| ||        | OR       | true jika salah satu operand true |
-| !         | NOT      | true jika operand false           |
 
+| Operator   | Nama | Artinya                                        |
+|------------|------|------------------------------------------------|
+| `&&`       | AND  | `true` jika kedua operand `true`               |
+| `\|\|`     | OR   | `true` jika salah satu operand `true`          |
+| `!`        | NOT  | membalik nilai (`true` jadi `false`, begitu juga sebaliknya) |
 
-Tabel
-| A     | B     |   A && B  |   A || B  |
-|-------|-------|-----------|-----------|
-| true  | true  | true      | true      |
-| true  | false | false     | true      |
-| false | true  | false     | true      |
-| false | false | false     | false     |
+Tabel kebenaran:
 
+| A     | B     | `A && B` | `A \|\| B` |
+|-------|-------|----------|------------|
+| true  | true  | true     | true       |
+| true  | false | false    | true       |
+| false | true  | false    | true       |
+| false | false | false    | false      |
