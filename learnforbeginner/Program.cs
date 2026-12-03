@@ -1,15 +1,36 @@
-﻿namespace learnforbeginner
+﻿using System.Numerics;
+
+namespace learnforbeginner
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            const double pi = 3.1321;
-            //pi = 20; error const
+            // Aritmatika operator
+            const int a = 10;
+            const int b = 5;
 
-            Console.WriteLine("value of pi is: " + pi);
+            int add = a + b;
+            Console.WriteLine($"Add: {a} + {b} = {add}");
 
-            Console.ReadKey();
+            int sub = a - b;
+            Console.WriteLine($"Sub: {a} - {b} = {sub}");
+
+            int mult = a * b;
+            Console.WriteLine($"Mult: {a} * {b} = {mult}");
+
+            int div = a / b;
+            Console.WriteLine($"Div: {a} / {b} = {div}");
+
+            int mod = a % b;
+            Console.WriteLine($"Mod: {a} % {b} = {mod}");
+
+            // Assignment operator
+
+
+            // Comparison operator
+
+            // Logical operator
         }
     }
 }
