@@ -293,3 +293,24 @@ Console.WriteLine($"Hail: {diskon}");
 bool belumDewasa = !(umur >= 10);
 Console.WriteLine($"Belum dewasa: {belumDewasa}");
 ```
+
+-------------------------------------------------------------------------------------------------------------------------
+
+## Latihan 
+- **Latihan 1: Biodata**. Minta pengguna mengisi `nama`, `umur (int)`, dan `tinggi (double)`, lalu tampilkan dengan rapi menggunakan `\t`.
+- **Latihan 2: Kalkulator**. Kembangkan contoh di atas. Coba dua kali, pertama dengan variabel `int`, kedua dengan `double`. Bandingkan hasil pembagiannya dan jelaskan sendiri alasannya.
+- **Latihan 3: Konversi suhu**. Ubah Celsius ke Fahrenheit dengan rumus `F = C * 9 / 5 + 32`. Cobalah dengan `int` lalu `double`, dan amati perbedaannya.
+- **Latihan 4: Konversi waktu**. Pengguna memasukkan jumlah detik (misalnya 3725). Tampilkan dalam format `1 jam 2 menit 5 detik` memakai `/` dan `%`.
+- **Latihan 5: Tebak hasilnya**. Tebak sebelum menjalankan kodenya, lalu cocokkan:
+```csharp
+Console.WriteLine(7 / 2);
+Console.WriteLine(7 % 2);
+Console.WriteLine(7 / 2.0);
+Console.WriteLine((int)3.99);
+Console.WriteLine(2 + 3 * 4);
+
+int x = 5;
+x += 3;
+x++;
+Console.WriteLine(x);
+```
