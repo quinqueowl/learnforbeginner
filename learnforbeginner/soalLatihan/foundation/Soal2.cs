@@ -16,7 +16,7 @@ namespace learnforbeginner.soalLatihan.foundation
             Console.Write("Angka kedua: ");
             double angkaKedua = double.Parse(Console.ReadLine());
 
-            Console.WriteLine($"Tambah = {angkaPertama + angkaPertama}");
+            Console.WriteLine($"Tambah = {angkaPertama + angkaKedua}");
             Console.WriteLine($"Kurang = {angkaPertama - angkaKedua}");
             Console.WriteLine($"Kali = {angkaPertama * angkaKedua}");
             Console.WriteLine($"Bagi = {angkaPertama / angkaKedua}");
